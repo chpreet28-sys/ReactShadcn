@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import {Button} from '@/components/ui/button'
 import {Input} from '@/components/ui/input'
+import { Card } from './components/ui/card'
 
 export const Todo = () => {
     const [tasks,setTasks] = useState([])
-    // const [task, setTask] = useState({})
     const [text,setText] = useState("")
     const [editId, setEditId] = useState(null)
     const [editText, setEditText] = useState("")
@@ -41,7 +41,8 @@ export const Todo = () => {
     }
 
   return (
-    <>
+    <div className='flex justify-center items-center min-h-screen'>
+    <Card className='w-full max-w-xl p-10'>
     <Input value={text} onChange={(e) => setText(e.target.value)} placeholder='Enter Task'/>
     <Button onClick = {clickHandler} >Add Task</Button>
 
@@ -52,18 +53,24 @@ export const Todo = () => {
                 {
                     editId === t.id ? (
                         <>
-                        <Input value={editText} 
+                        <div className='flex gap-4'>
+                            <Input value={editText} 
                         placeholder='Edit Your Task'
                         onChange = {(e) => setEditText(e.target.value)} />
                         <Button onClick = {() => updateHandler(t.id)}>
                             Save Task
                         </Button>
+                        </div>
                         </>
                     ) : (
                         <>
-                        <span className='mx-2'>{t.text}</span>
-                        <Button onClick = {() => editHandler(t)}>Edit Task</Button>
+                        <div className='flex justify-between'>
+                            <span className='mx-2'>{t.text}</span>
+                        <div>
+                            <Button onClick = {() => editHandler(t)}>Edit Task</Button>
                         <Button className='ml-2' onClick = {() => deleteHandler(t.id)}>Delete Task</Button>
+                        </div>
+                        </div>
                         </>
                     )
                 }
@@ -71,6 +78,7 @@ export const Todo = () => {
         )
         })
     }
-    </>
+    </Card>
+    </div>
   )
 }
