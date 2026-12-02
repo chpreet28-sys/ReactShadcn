@@ -4,6 +4,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import {Button} from '@/components/ui/button'
 import { Counter } from './CounterPrac'
+import { Todo } from './Todo'
 import './App.css'
 
 function App() {
@@ -14,7 +15,8 @@ function App() {
     Hello world!
   </h1>
   <Button>click me</Button> */}
-   <Counter></Counter>
+   {/* <Counter></Counter> */}
+   <Todo></Todo>
     </>
   )
 }
