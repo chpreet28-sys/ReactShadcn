@@ -16,7 +16,10 @@ function App() {
   </h1>
   <Button>click me</Button> */}
    {/* <Counter></Counter> */}
-   <Todo></Todo>
+   <div className='flex justify-center items-center min-h-screen flex-col gap-20'>
+    <h1 className='font-bold text-5xl mt-20'>Task Manager</h1>
+    <Todo></Todo>
+   </div>
     </>
   )
 }
