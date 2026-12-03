@@ -123,7 +123,9 @@ export const Todo = () => {
         })}
       </Card>
 
-      <h1>Completed Tasks</h1>
+      <h2>
+        Completed Tasks Lister
+      </h2>
 
       <Card>
         <div>
