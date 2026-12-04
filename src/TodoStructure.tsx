@@ -1,5 +1,5 @@
 export interface Todo {
     id: number,
-    task: String,
+    task: string,
     completed: boolean
 }
