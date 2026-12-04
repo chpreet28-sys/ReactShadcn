@@ -1,11 +1,15 @@
-import * as React from "react"
+import type * as React from "react"
 import { cn } from "cn"
+
+type CardProps = React.ComponentProps<"div"> & {
+  size?: "default" | "sm"
+}
 
 function Card({
   className,
   size = "default",
   ...props
-}) {
+}: CardProps) {
   return (
     <div
       data-slot="card"
@@ -22,7 +26,7 @@ function Card({
 function CardHeader({
   className,
   ...props
-}) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
@@ -38,7 +42,7 @@ function CardHeader({
 function CardTitle({
   className,
   ...props
-}) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
@@ -54,7 +58,7 @@ function CardTitle({
 function CardDescription({
   className,
   ...props
-}) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
@@ -67,7 +71,7 @@ function CardDescription({
 function CardAction({
   className,
   ...props
-}) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-action"
@@ -83,7 +87,7 @@ function CardAction({
 function CardContent({
   className,
   ...props
-}) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
@@ -96,7 +100,7 @@ function CardContent({
 function CardFooter({
   className,
   ...props
-}) {
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
@@ -118,3 +122,4 @@ export {
   CardDescription,
   CardContent,
 }
+export type { CardProps }

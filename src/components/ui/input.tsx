@@ -1,12 +1,16 @@
-import * as React from "react"
+import type * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "cn"
+
+type InputProps = Omit<React.ComponentProps<typeof InputPrimitive>, "className"> & {
+  className?: string
+}
 
 function Input({
   className,
   type,
   ...props
-}) {
+}: InputProps) {
   return (
     <InputPrimitive
       type={type}
@@ -21,3 +25,4 @@ function Input({
 }
 
 export { Input }
+export type { InputProps }

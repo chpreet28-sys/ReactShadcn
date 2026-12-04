@@ -1,5 +1,7 @@
+/* eslint-disable react-refresh/only-export-components */
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
-import { cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react"
 import { cn } from "cn"
 
 const buttonVariants = cva(
@@ -39,12 +41,17 @@ const buttonVariants = cva(
   }
 )
 
+type ButtonProps = Omit<ComponentProps<typeof ButtonPrimitive>, "className"> &
+  VariantProps<typeof buttonVariants> & {
+    className?: string
+  }
+
 function Button({
   className,
   variant = "default",
   size = "default",
   ...props
-}) {
+}: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
@@ -55,3 +62,4 @@ function Button({
 }
 
 export { Button, buttonVariants }
+export type { ButtonProps }
