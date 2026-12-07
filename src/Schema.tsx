@@ -17,3 +17,9 @@ export const todoSchema = z.object({
 })
 
 export type todoFormValues = z.infer<typeof todoSchema>
+
+
+export type TodoTask = todoFormValues & {
+    id: number,
+    completed: boolean
+}
