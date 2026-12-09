@@ -1,19 +1,31 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "./components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
+import type { Task } from "./types";
 
 export const Todo = () => {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState<Task[]>(()=>{
+    const savedTasks = localStorage.getItem("tasks")
+    return savedTasks ? JSON.parse(savedTasks) as Task[] : []
+  })
+
   const [text, setText] = useState("");
-  const [editId, setEditId] = useState(null);
+  const [editId, setEditId] = useState<number | null>(null);
   const [editText, setEditText] = useState("");
   //   const [completed, setCompleted] = useState(false)
-  const [completedTasks, setCompletedTasks] = useState([]);
+  const [completedTasks, setCompletedTasks] = useState<Task[]>(()=>{
+    const savedTasks = localStorage.getItem("completedTasks")
+    return savedTasks ? JSON.parse(savedTasks) as Task[] : []
+  });
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks))
+    localStorage.setItem("completedTasks", JSON.stringify(completedTasks))
+  }, [tasks, completedTasks])
 
   function clickHandler() {
-    const newTask = {
+    const newTask: Task = {
       id: Date.now(),
       text: text,
       completed: false,
@@ -24,12 +36,12 @@ export const Todo = () => {
     console.log(tasks);
   }
 
-  function editHandler(task) {
+  function editHandler(task: Task) {
     setEditText(task.text);
     setEditId(task.id);
   }
 
-  function updateHandler(id) {
+  function updateHandler(id: number) {
     setTasks((prev) => {
       return prev.map((t) => {
         return t.id === id ? { ...t, text: editText } : t;
@@ -39,7 +51,7 @@ export const Todo = () => {
     setEditText("");
   }
 
-  function deleteHandler(id) {
+  function deleteHandler(id: number) {
     setTasks(
       tasks.filter((t) => {
         return t.id !== id;
@@ -47,8 +59,8 @@ export const Todo = () => {
     );
   }
 
-  function completeHandler(task) {
-    const updatedTask = {
+  function completeHandler(task: Task) {
+    const updatedTask: Task = {
       ...task,
       completed: !task.completed,
     };
@@ -61,7 +73,7 @@ export const Todo = () => {
         }),
       );
 
-      setCompletedTasks((prev) => [...prev, task]);
+      setCompletedTasks((prev) => [...prev, updatedTask]);
     } else {
       setCompletedTasks(
         completedTasks.filter((t) => {
@@ -69,7 +81,7 @@ export const Todo = () => {
         }),
       );
 
-      setTasks((prev) => [...prev, task]);
+      setTasks((prev) => [...prev, updatedTask]);
     }
   }
 
@@ -110,7 +122,7 @@ export const Todo = () => {
                       </Button>
                       <Input
                         type="checkbox"
-                        checked={t.completed}
+                        checked={false}
                         onChange={() => completeHandler(t)}
                       />
                       <label>Mark As Complete</label>
@@ -123,22 +135,26 @@ export const Todo = () => {
         })}
       </Card>
 
-      <h3>
+      <h3 className="font-semibold text-xl">
         Completed Tasks feature 2
       </h3>
 
-      <Card>
+      <Card className="w-full max-w-xl p-10">
         <div>
           {completedTasks.map((task) => {
             return (
-              <div key={task.id}>
-                <p> {task.text}</p>
-                <Input
-                  type="checkbox"
-                  checked={task.completed}
-                //   onChange={() => completeHandler(t)}
-                />
-                <label>Mark As InComplete</label>
+              <div key={task.id} className="flex justify-between items-center">
+                <span className="mx-2">
+                  {task.text}
+                </span>
+                <div className="flex space-x-2 items-center">
+                  <Input
+                    type="checkbox"
+                    checked={true}
+                    onChange={()=> completeHandler(task)}
+                  />
+                  <label>Mark As InComplete</label>
+                </div>
               </div>
             );
           })}

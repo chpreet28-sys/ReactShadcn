@@ -1,11 +1,16 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
+import type { ComponentProps } from "react"
 import { cn } from "cn"
 import { CheckIcon } from "lucide-react"
+
+type CheckboxProps = Omit<ComponentProps<typeof CheckboxPrimitive.Root>, "className"> & {
+  className?: string
+}
 
 function Checkbox({
   className,
   ...props
-}) {
+}: CheckboxProps) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
@@ -27,3 +32,4 @@ function Checkbox({
 }
 
 export { Checkbox }
+export type { CheckboxProps }
