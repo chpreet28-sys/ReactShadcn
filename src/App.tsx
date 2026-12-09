@@ -3,6 +3,7 @@ import "./App.css";
 import { Form } from "./Form";
 import { useState } from "react";
 import type { TodoTask } from "./Schema";
+import { TanStackData } from "./TanStackData";
 
 function App() {
   
@@ -13,6 +14,7 @@ function App() {
       {/* <Todo /> */}
       {/* <Form allTasks={allTasks} setAllTasks={setAllTasks} /> */}
       <Form />
+      <TanStackData/>
     </div>
   );
 }
