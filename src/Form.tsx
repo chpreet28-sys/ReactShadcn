@@ -29,11 +29,13 @@ import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import type { TodoTask } from "./Schema";
 import { Display } from "./Display";
-
+import { NavList } from "./NavList";
 // type FormProps = {
 //   allTasks: TodoTask[];
 //   setAllTasks: Dispatch<SetStateAction<TodoTask[]>>;
 // };
+
+import { Navbar } from "./Navbar";
 export const Form = () => {
   const form = useForm<todoFormValues>({
     resolver: zodResolver(todoSchema),
@@ -55,6 +57,11 @@ export const Form = () => {
     const prevData = localStorage.getItem("completedTasks")
     return prevData ? JSON.parse(prevData) as TodoTask[] : []
   });
+  const [activeTab,setActiveTab] = useState<string>('all')
+
+  const pendingTasks: TodoTask[] = allTasks
+  const allTaskss: TodoTask[] = [...allTasks, ...completedTasks]
+  const displayedTasks: TodoTask[] = activeTab === 'all' ? allTaskss : activeTab === 'completed' ? completedTasks : pendingTasks
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(allTasks));
@@ -252,8 +259,9 @@ export const Form = () => {
           <Button type="submit">Add Task</Button>
         </form>
       </Card>
-
-      <Display allTasks={allTasks} completedTasks={completedTasks} onDelete={onDelete} onComplete={onComplete} onUpdate={onUpdate} />
+      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <NavList displayedTasks={displayedTasks}/>
+      {/* <Display allTasks={allTasks} completedTasks={completedTasks} onDelete={onDelete} onComplete={onComplete} onUpdate={onUpdate} /> */}
     </>
   );
 };

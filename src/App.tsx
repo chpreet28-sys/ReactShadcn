@@ -1,12 +1,11 @@
-import { Todo } from "./Todo";
+// import { Todo } from "./Todo";
 import "./App.css";
 import { Form } from "./Form";
 import { useState } from "react";
-import type { TodoTask } from "./Schema";
+// import type { TodoTask } from "./Schema";
 import { TanStackData } from "./TanStackData";
 
 function App() {
-  
 
   return (
     <div className="flex justify-center items-center min-h-screen flex-col gap-20">
